@@ -51,6 +51,7 @@ SUPABASE_SERVICE_ROLE_KEY=xxx
 
 TELEGRAM_API_ID=12345678
 TELEGRAM_API_HASH=your-api-hash
+ALLOWED_CHANNELS=美联社vip文章分享
 
 ADMIN_PASSWORD=your-password
 ```
@@ -142,6 +143,7 @@ telegram-sync-dashboard/
 | TELEGRAM_API_ID | ✅ | Telegram API ID |
 | TELEGRAM_API_HASH | ✅ | Telegram API Hash |
 | TELEGRAM_SESSION | ✅ | Telegram 登录 Session |
+| ALLOWED_CHANNELS | ❌ | 要同步的 Telegram 频道/群组名称，多个用英文逗号分隔（默认：美联社vip文章分享）|
 | ADMIN_PASSWORD | ❌ | 管理后台密码（默认 admin123）|
 | CRON_SECRET | ❌ | Cron 接口保护密钥 |
 | OSS_ACCESS_KEY_ID | ❌ | 阿里云 OSS Access Key ID（图片存储）|

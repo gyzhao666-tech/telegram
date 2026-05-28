@@ -15,6 +15,7 @@ export const maxDuration = 60 // 1分钟超时
 
 // 每个 chat 最多拉取的新消息数
 const MAX_MESSAGES_PER_CHAT = 50
+const DEFAULT_ALLOWED_CHANNELS = ['美联社vip文章分享']
 
 // 延迟函数
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
@@ -98,16 +99,22 @@ export async function GET(request: Request) {
     const dialogs = await client.getDialogs({ limit: 100 })
     console.log(`📋 找到 ${dialogs.length} 个对话`)
 
-    // 只处理指定的频道（可配置）
-    const ALLOWED_CHANNELS = process.env.ALLOWED_CHANNELS?.split(',') || ['财联社VIP文章分享']
+    // 只处理指定的频道（可配置），默认同步“美联社vip文章分享”
+    const configuredChannels = process.env.ALLOWED_CHANNELS
+      ?.split(',')
+      .map(channel => channel.trim())
+      .filter(Boolean)
+    const allowedChannels = configuredChannels?.length ? configuredChannels : DEFAULT_ALLOWED_CHANNELS
+    const normalizedAllowedChannels = allowedChannels.map(channel => channel.toLowerCase())
     
     // 过滤出群组和频道
     const targetDialogs = dialogs.filter(d => {
       const entity = d.entity as any
       const title = d.title || entity?.title || ''
       
-      // 只处理允许列表中的频道
-      const isAllowed = ALLOWED_CHANNELS.some(name => title.includes(name.trim()))
+      // 只处理允许列表中的频道；不区分 VIP/vip 等大小写差异
+      const normalizedTitle = title.toLowerCase()
+      const isAllowed = normalizedAllowedChannels.some(name => normalizedTitle.includes(name))
       if (!isAllowed) return false
       
       // 包含群组、超级群组、频道
@@ -117,7 +124,7 @@ export async function GET(request: Request) {
              (entity?.broadcast === true)
     })
 
-    console.log(`📱 筛选出 ${targetDialogs.length} 个群组/频道 (只处理: ${ALLOWED_CHANNELS.join(', ')})`)
+    console.log(`📱 筛选出 ${targetDialogs.length} 个群组/频道 (只处理: ${allowedChannels.join(', ')})`)
 
     for (const dialog of targetDialogs) {
       try {

@@ -398,7 +398,8 @@ SUPABASE_SERVICE_ROLE_KEY=your-service-role-key`}
                   <pre className="bg-gray-900 text-gray-100 p-4 rounded-lg text-sm overflow-x-auto">
 {`TELEGRAM_API_ID=12345678
 TELEGRAM_API_HASH=your-api-hash
-TELEGRAM_SESSION=your-session-string`}
+TELEGRAM_SESSION=your-session-string
+ALLOWED_CHANNELS=美联社vip文章分享`}
                   </pre>
                   <p className="text-gray-500 text-sm mt-2">
                     从 <a href="https://my.telegram.org/apps" target="_blank" className="text-blue-500 hover:underline">my.telegram.org/apps</a> 获取 API ID 和 Hash
